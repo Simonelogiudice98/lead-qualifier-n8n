@@ -1,0 +1,226 @@
+{
+  "name": "Lead qualifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aaf300f9-22b2-4605-bc7a-3a5f97a9d04a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2420e03d-aa30-48d5-93d6-21fda6b8270a",
+      "name": "Webhook",
+      "webhookId": "aaf300f9-22b2-4605-bc7a-3a5f97a9d04a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8e9bc02f-176a-4154-a839-1aa7bdaf07c4",
+              "leftValue": "={{ $json.body.ruolo }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "15b2a892-403b-4ca0-ab8d-3bbd33e0411d",
+              "leftValue": "={{ $json.body.ruolo }}",
+              "rightValue": "CEO",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "97bfd8a9-a85d-4a19-b52e-cd8e4671b76d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "28a36936-d0e2-4d27-bc33-a64ff1b86dba",
+              "name": "status",
+              "value": "Lead qualificato - alta priorità",
+              "type": "string"
+            },
+            {
+              "id": "60f65f69-41b0-4636-b837-d0815e5f095d",
+              "name": "messaggio",
+              "value": "Contattare entro 24 ore",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "744f5a27-f3a4-443d-8300-1a25e37d59d7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf7c9c79-84fd-408d-9dd9-e94087368db1",
+              "name": "status",
+              "value": "Lead non qualificato",
+              "type": "string"
+            },
+            {
+              "id": "d034442e-4339-4d89-8c52-8361b3f79789",
+              "name": "messaggio",
+              "value": "Inserire in nurturing automatico",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        96
+      ],
+      "id": "5ada97cd-d73c-46be-b6aa-7de07ee8770b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        688,
+        0
+      ],
+      "id": "0ce1f487-9bd5-437e-9d0d-04a9c675f04a",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "a5150363-f888-4f0c-8b11-d30b05281a36",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9dcd55ef-cb4d-44e5-aaea-153b0aa3d00d",
+  "meta": {
+    "instanceId": "678813a152589f43e038c7b1f5b6f37a7a7cc6270bdbd31fa8cd365231d21aa5"
+  },
+  "nodeGroups": [],
+  "id": "LVi1wlLEN6LzbkKN",
+  "tags": []
+}
